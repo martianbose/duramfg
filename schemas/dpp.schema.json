@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DigitalProductPassport",
+  "type": "object",
+  "required": ["passport_version", "issued_at_utc", "identity", "domain_scope", "product", "scores", "lifecycle", "components"],
+  "properties": {
+    "passport_version": { "type": "string" },
+    "issued_at_utc": { "type": "string" },
+    "identity": { "type": "object" },
+    "domain_scope": { "type": "object" },
+    "product": { "type": "object" },
+    "scores": { "type": "object" },
+    "lifecycle": { "type": "object" },
+    "components": { "type": "array" }
+  }
+}

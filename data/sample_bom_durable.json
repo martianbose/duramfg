@@ -1,0 +1,23 @@
+{
+  "product_id": "KTL-MOD-01",
+  "product_name": "Modular Kettle (Durable)",
+  "category": "appliances",
+  "manufacturer": "DuraCraft Systems",
+  "batch_code": "MOD-2026-01",
+  "components": [
+    {
+      "sku": "SHELL-SS",
+      "name": "Bolted 304 Stainless Housing",
+      "mass_kg": 0.7,
+      "unit_cost_usd": 8.5,
+      "expected_life_years": 12.0,
+      "recycled_share": 0.75,
+      "recyclable_eol": true,
+      "hazardous_substance_flag": false,
+      "fastener": "screws_standard",
+      "emission_kg_co2e_per_kg": 3.4,
+      "qa_pass_rate": 0.99,
+      "spare_parts_available": true
+    }
+  ]
+}

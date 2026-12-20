@@ -1,0 +1,23 @@
+{
+  "product_id": "KTL-LEG-01",
+  "product_name": "Sealed Kettle (Legacy)",
+  "category": "appliances",
+  "manufacturer": "Acme Consumer Goods",
+  "batch_code": "LEG-2026-01",
+  "components": [
+    {
+      "sku": "SHELL-ABS",
+      "name": "Glued ABS Outer Shell",
+      "mass_kg": 0.65,
+      "unit_cost_usd": 4.2,
+      "expected_life_years": 2.0,
+      "recycled_share": 0.05,
+      "recyclable_eol": false,
+      "hazardous_substance_flag": true,
+      "fastener": "adhesive_glued",
+      "emission_kg_co2e_per_kg": 6.8,
+      "qa_pass_rate": 0.92,
+      "spare_parts_available": false
+    }
+  ]
+}
