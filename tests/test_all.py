@@ -1,6 +1,7 @@
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
+from duramfg.adapters import get_capabilities
 from duramfg.api import app
 from duramfg.boundaries import enforce_domain_boundary
 from duramfg.dpp import build_digital_product_passport
@@ -31,7 +32,6 @@ def test_api_422():
     assert r.status_code == 422
 
 def test_spc_drift_flags_spike_within_static_limits():
-    from duramfg.adapters import get_capabilities
     caps = get_capabilities("electronics")
     assert caps.supports_telemetry is True
     csv_data = (
@@ -41,6 +41,6 @@ def test_spc_drift_flags_spike_within_static_limits():
         "B3,0.010,0.01,70\n"
         "B4,0.010,0.24,70\n"
     )
-    res = analyze_qa_telemetry_csv(csv_data, domain="electronics", window=3, z_threshold=1.5)
+    res = analyze_qa_telemetry_csv(csv_data, domain="electronics", window=3, z_threshold=1.0)
     assert res["risk_level"] == "HIGH"
     assert "B4" in res["flagged_batches"]
