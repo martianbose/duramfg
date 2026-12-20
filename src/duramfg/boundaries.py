@@ -4,8 +4,17 @@ from pathlib import Path
 
 POLICY_PATH = Path(__file__).resolve().parents[2] / "config" / "domain_policies.json"
 
-def enforce_domain_boundary(domain: str, granularity: str, requires_telemetry: bool = False) -> dict:
-    cfg = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
+def load_domain_policies(policy_path: Path | None = None) -> dict:
+    path = policy_path or POLICY_PATH
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def enforce_domain_boundary(
+    domain: str,
+    granularity: str,
+    requires_telemetry: bool = False,
+    policy: dict | None = None,
+) -> dict:
+    cfg = policy or load_domain_policies()
     out_of_scope = set(cfg.get("out_of_scope_industries", []))
     domains = cfg.get("domains", {})
     if domain in out_of_scope:
