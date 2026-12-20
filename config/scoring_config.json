@@ -1,0 +1,26 @@
+{
+  "version": "0.3.0-illustrative",
+  "weights": {
+    "durability_qa": 0.45,
+    "durability_repair": 0.35,
+    "durability_lifespan": 0.20,
+    "sustainability_recycled": 0.40,
+    "sustainability_eol": 0.30,
+    "sustainability_carbon": 0.30,
+    "hazardous_penalty_per_item": 0.15,
+    "overall_durability": 0.50,
+    "overall_sustainability": 0.50
+  },
+  "thresholds": {
+    "reference_lifespan_years": 10.0,
+    "reference_co2e_per_kg": 25.0,
+    "min_qa_pass_rate": 0.95
+  },
+  "fastener_repair_scores": {
+    "screws_standard": 1.0,
+    "clips_modular": 0.9,
+    "rivets": 0.45,
+    "welded": 0.2,
+    "adhesive_glued": 0.1
+  }
+}

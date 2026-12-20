@@ -1,0 +1,31 @@
+{
+  "domains": {
+    "discrete_manufacturing": {
+      "allowed_granularities": ["model", "batch", "item"],
+      "telemetry_profile": "discrete_qa_v1",
+      "requires_repairability_metrics": true
+    },
+    "electronics": {
+      "allowed_granularities": ["model", "batch", "item"],
+      "telemetry_profile": "discrete_qa_v1",
+      "requires_repairability_metrics": true
+    },
+    "textiles": {
+      "allowed_granularities": ["model", "batch"],
+      "telemetry_profile": "none",
+      "requires_repairability_metrics": false
+    },
+    "industrial_batch": {
+      "allowed_granularities": ["batch", "item"],
+      "telemetry_profile": "discrete_qa_v1",
+      "requires_repairability_metrics": false
+    }
+  },
+  "out_of_scope_industries": [
+    "pharmaceuticals",
+    "perishables_food",
+    "semiconductors",
+    "software",
+    "bulk_chemicals"
+  ]
+}

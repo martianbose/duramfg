@@ -1,0 +1,4 @@
+batch_code,defect_rate,dimensional_drift_mm,temp_c
+B-101,0.012,0.08,71
+B-102,0.041,0.31,88
+B-103,0.018,-0.11,74
