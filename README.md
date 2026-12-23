@@ -36,44 +36,65 @@ flowchart TD
         QA["data/qa_telemetry.csv"]
     end
 
-    subgraph Core["src/duramfg Engine"]
-        MODELS["models.py & boundaries.py"]
-        ADAPT["adapters.py"]
+    subgraph Foundation["Foundation & Validation"]
+        BOUND["boundaries.py"]
+        MODELS["models.py"]
         VAL["validation.py"]
-        SCORE["scoring.py"]
+    end
+
+    subgraph Domain["Domain Logic"]
+        ADAPT["adapters.py"]
         TELEM["telemetry.py"]
+        SCORE["scoring.py"]
         DPP["dpp.py"]
     end
 
-    subgraph Interfaces["Interfaces & Runtime"]
+    subgraph Surfaces["Entrypoints & Runtime"]
         CLI["cli.py"]
         API["api.py"]
         DASH["dashboard.py"]
         COMPOSE["docker-compose.yml & Makefile"]
     end
 
-    subgraph Verify["Verification"]
-        TESTS["tests/test_all.py"]
-    end
+    TESTS["tests/test_all.py"]
 
-    CFG --> VAL
-    CFG --> SCORE
     SCH --> VAL
+    CFG --> SCORE
     BOM --> ADAPT
     QA --> TELEM
 
-    ADAPT --> MODELS
-    MODELS --> VAL
-    VAL --> SCORE
-    VAL --> TELEM
+    BOUND --> ADAPT
+    BOUND --> TELEM
+    BOUND --> DPP
+    MODELS --> SCORE
+    MODELS --> DPP
     SCORE --> DPP
-    TELEM --> DPP
 
+    MODELS --> CLI
+    SCORE --> CLI
+    TELEM --> CLI
     DPP --> CLI
+
+    MODELS --> API
+    VAL --> API
+    SCORE --> API
+    TELEM --> API
     DPP --> API
+
+    MODELS --> DASH
+    SCORE --> DASH
+    TELEM --> DASH
     DPP --> DASH
+
     COMPOSE --> API
     COMPOSE --> DASH
-    CLI --> TESTS
+
+    BOUND --> TESTS
+    MODELS --> TESTS
+    VAL --> TESTS
+    ADAPT --> TESTS
+    TELEM --> TESTS
+    SCORE --> TESTS
+    DPP --> TESTS
     API --> TESTS
 ```
