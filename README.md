@@ -29,34 +29,51 @@ Released under the MIT License (LICENSE).
 
 ```mermaid
 flowchart TD
-    subgraph Sources["Data & Shop-Floor Sources"]
-        ERP["ERP / Work Orders"]
-        PLC["Sensors / Telemetry"]
-        QA["Inspection & Test Logs"]
+    subgraph Inputs["Inputs & Config"]
+        CFG["config/domain_policies.json & scoring_config.json"]
+        SCH["schemas/bom.schema.json & dpp.schema.json"]
+        BOM["data/sample_bom_durable.json & sample_bom_legacy.json"]
+        QA["data/qa_telemetry.csv"]
     end
-    subgraph Ingest["Ingestion & Validation"]
-        NORM["Schema Normalizer"]
-        RULES["Constraint & Tolerance Checks"]
+
+    subgraph Core["src/duramfg Engine"]
+        MODELS["models.py & boundaries.py"]
+        ADAPT["adapters.py"]
+        VAL["validation.py"]
+        SCORE["scoring.py"]
+        TELEM["telemetry.py"]
+        DPP["dpp.py"]
     end
-    subgraph Core["DuraMfg Core Engine"]
-        SCHED["Scheduling & Routing"]
-        MONITOR["Anomaly & Drift Detection"]
-        AUDIT["Traceability & Audit Log"]
+
+    subgraph Interfaces["Interfaces & Runtime"]
+        CLI["cli.py"]
+        API["api.py"]
+        DASH["dashboard.py"]
+        COMPOSE["docker-compose.yml & Makefile"]
     end
-    subgraph Consumers["Outputs & Actions"]
-        UI["Ops Dashboard / Alerts"]
-        API["REST / Webhook Integrations"]
-        CI["pytest & Evaluations"]
+
+    subgraph Verify["Verification"]
+        TESTS["tests/test_all.py"]
     end
-    ERP --> NORM
-    PLC --> NORM
-    QA --> NORM
-    NORM --> RULES
-    RULES --> SCHED
-    RULES --> MONITOR
-    SCHED --> AUDIT
-    MONITOR --> AUDIT
-    AUDIT --> UI
-    AUDIT --> API
-    AUDIT --> CI
+
+    CFG --> VAL
+    CFG --> SCORE
+    SCH --> VAL
+    BOM --> ADAPT
+    QA --> TELEM
+
+    ADAPT --> MODELS
+    MODELS --> VAL
+    VAL --> SCORE
+    VAL --> TELEM
+    SCORE --> DPP
+    TELEM --> DPP
+
+    DPP --> CLI
+    DPP --> API
+    DPP --> DASH
+    COMPOSE --> API
+    COMPOSE --> DASH
+    CLI --> TESTS
+    API --> TESTS
 ```
