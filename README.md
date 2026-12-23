@@ -24,3 +24,39 @@ Scoring weights and thresholds are illustrative engineering heuristics, not an I
 ## License
 
 Released under the MIT License (LICENSE).
+
+## Architecture Flowchart
+
+```mermaid
+flowchart TD
+    subgraph Sources["Data & Shop-Floor Sources"]
+        ERP["ERP / Work Orders"]
+        PLC["Sensors / Telemetry"]
+        QA["Inspection & Test Logs"]
+    end
+    subgraph Ingest["Ingestion & Validation"]
+        NORM["Schema Normalizer"]
+        RULES["Constraint & Tolerance Checks"]
+    end
+    subgraph Core["DuraMfg Core Engine"]
+        SCHED["Scheduling & Routing"]
+        MONITOR["Anomaly & Drift Detection"]
+        AUDIT["Traceability & Audit Log"]
+    end
+    subgraph Consumers["Outputs & Actions"]
+        UI["Ops Dashboard / Alerts"]
+        API["REST / Webhook Integrations"]
+        CI["pytest & Evaluations"]
+    end
+    ERP --> NORM
+    PLC --> NORM
+    QA --> NORM
+    NORM --> RULES
+    RULES --> SCHED
+    RULES --> MONITOR
+    SCHED --> AUDIT
+    MONITOR --> AUDIT
+    AUDIT --> UI
+    AUDIT --> API
+    AUDIT --> CI
+```
